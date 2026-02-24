@@ -1,0 +1,46 @@
+import { Flex, Icon, MenuItem, Image, Text } from "@chakra-ui/react";
+import React from "react";
+import { IconType } from "react-icons";
+import useDirectory from "../../hooks/useDirectory";
+
+type MenuListItemProps = {
+  displayText: string;
+  link: string;
+  icon: IconType;
+  iconColor: string;
+  imageURL?: string;
+};
+
+const MenuListItem: React.FC<MenuListItemProps> = ({
+  displayText,
+  link,
+  icon,
+  iconColor,
+  imageURL,
+}) => {
+  const { onSelectMenuItem } = useDirectory();
+
+  return (
+    <MenuItem
+      width="100%"
+      fontSize="sm"
+      _hover={{ bg: "surface.cardHover" }}
+      py={2}
+      onClick={() => {
+        onSelectMenuItem({ displayText, link, icon, iconColor, imageURL });
+      }}
+    >
+      <Flex alignItems="center">
+        {imageURL ? (
+          <Image borderRadius="full" boxSize="20px" src={imageURL} mr={2} />
+        ) : (
+          <Icon fontSize={20} mr={2} as={icon} color={iconColor} />
+        )}
+        <Text color="text.primary" fontWeight={500}>
+          {displayText}
+        </Text>
+      </Flex>
+    </MenuItem>
+  );
+};
+export default MenuListItem;
